@@ -5,10 +5,12 @@
 
     <style>
         body {
-            background-color: black;
+            margin: 0;
+            padding: 20px;
             color: #9aff9a;
             font-family: monospace;
-            padding: 20px;
+            background: radial-gradient(circle at center, #0a0f0a 0%, #020402 100%);
+            overflow: hidden;
         }
 
         h1 {
@@ -26,11 +28,6 @@
 
         .dim {
             color: #4a6b4a;
-            font-size: 0.9em;
-        }
-
-        .hidden {
-            opacity: 0.15;
         }
 
         .box {
@@ -39,10 +36,58 @@
             margin-top: 20px;
             max-width: 500px;
         }
+
+        /* ✨ Noise overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.08;
+            animation: noiseMove 0.3s steps(2) infinite;
+        }
+
+        @keyframes noiseMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-5%, -5%); }
+        }
+
+        /* 🌫️ Vignette */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.9) 100%);
+        }
+
+        /* Subtle flicker */
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.97; }
+            100% { opacity: 1; }
+        }
+
+        body {
+            animation: flicker 3s infinite;
+        }
+
+        .hidden {
+            opacity: 0.15;
+        }
     </style>
 </head>
 
 <body>
+
+<!-- noise layer -->
+<div class="noise"></div>
 
 <h1>Welcome to Space Diner</h1>
 
@@ -63,11 +108,16 @@
 
 <p class="dim">some files may be incomplete.</p>
 
-<!-- hidden creepy hint -->
+<!-- hidden hint -->
 <p class="hidden">they never closed the basement</p>
 
-<!-- secret link (you can add this file later if you want) -->
+<!-- hidden link -->
 <a href="logs/.hidden.txt" class="hidden">.</a>
+
+<!-- optional background audio -->
+<audio autoplay loop>
+    <source src="sound/track3.mp3" type="audio/mpeg">
+</audio>
 
 </body>
 </html>
