@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Space Diner</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: #9aff9a;
+            font-family: monospace;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #c2ffc2;
+        }
+
+        a {
+            color: #7fff7f;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .dim {
+            color: #4a6b4a;
+            font-size: 0.9em;
+        }
+
+        .hidden {
+            opacity: 0.15;
+        }
+
+        .box {
+            border: 1px solid #2f4f2f;
+            padding: 10px;
+            margin-top: 20px;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Welcome to Space Diner</h1>
+
+<p>Only open in one location.</p>
+<p>This place should not still be powered.</p>
+<p class="dim">Try exploring.</p>
+
+<div class="box">
+    <p>> accessible directories:</p>
+    <ul>
+        <li><a href="images/outside.png">outside.png</a></li>
+        <li><a href="images/plan.png">plan.png</a></li>
+        <li><a href="logs/day1.txt">day1.txt</a></li>
+        <li><a href="sound/teamwork.wav">teamwork.wav</a></li>
+        <li><a href="sound/track3.mp3">track3.mp3</a></li>
+    </ul>
+</div>
+
+<p class="dim">some files may be incomplete.</p>
+
+<!-- hidden creepy hint -->
+<p class="hidden">they never closed the basement</p>
+
+<!-- secret link (you can add this file later if you want) -->
+<a href="logs/.hidden.txt" class="hidden">.</a>
+
+</body>
+</html>
